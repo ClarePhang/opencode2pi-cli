@@ -135,7 +135,9 @@ export function toProviderModels(catalog: readonly CatalogModel[], chatOnly: Rea
     return {
       id: m.id,
       name: m.name,
-      reasoning: m.reasoning === true,
+      // OpenCode v2 exposes no reasoning flag; derive it from the effort variants
+      // so hosts that gate thinking options on `reasoning` (e.g. Paseo) can show them.
+      reasoning: m.reasoning === true || efforts.length > 0,
       // The effort axis and the tool flag are the two keys whose shape and
       // meaning differ per host; everything else below is common.
       ...host().modelProjection(efforts, m.toolcall === true && !chatOnly.has(m.id)),
